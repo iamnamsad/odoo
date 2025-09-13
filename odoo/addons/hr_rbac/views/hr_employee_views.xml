@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Extend HR Employee Form View -->
+        <record id="view_employee_form_inherit_rbac" model="ir.ui.view">
+            <field name="name">hr.employee.form.inherit.rbac</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='department_id']/.." position="after">
+                    <field name="main_role_id" required="1"/>
+                    <field name="subrole_id"/>
+                </xpath>
+                <xpath expr="//notebook" position="inside">
+                    <page string="Permissions">
+                        <field name="permission_ids" mode="tree">
+                            <tree>
+                                <field name="application_section"/>
+                                <field name="read_access"/>
+                                <field name="write_access"/>
+                                <field name="approve_access"/>
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
