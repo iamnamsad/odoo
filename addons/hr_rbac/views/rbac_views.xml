@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Main Role Tree View -->
+        <record id="view_rbac_main_role_tree" model="ir.ui.view">
+            <field name="name">rbac.main.role.tree</field>
+            <field name="model">rbac.main.role</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="employee_count" string="Employees"/>
+                </tree>
+            </field>
+        </record>
+     
+        <!-- Main Role Form View -->
+        <record id="view_rbac_main_role_form" model="ir.ui.view">
+            <field name="name">rbac.main.role.form</field>
+            <field name="model">rbac.main.role</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="code"/>
+                            </group>
+                            <group>
+                                <field name="description"/>
+                                <field name="employee_count" string="Total Employees" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Subroles">
+                                <field name="subrole_ids" mode="tree">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="code"/>
+                                        <field name="employee_count" string="Employees"/>
+                                        <field name="description"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Employees">
+                                <field name="employee_ids" mode="kanban">
+                                    <kanban>
+                                        <field name="name"/>
+                                        <field name="job_id"/>
+                                        <field name="subrole_id"/>
+                                        <templates>
+                                            <t t-name="kanban-box">
+                                                <div class="oe_kanban_card">
+                                                    <div class="oe_kanban_content">
+                                                        <strong><field name="name"/></strong>
+                                                        <div><field name="job_id"/></div>
+                                                        <div t-if="record.subrole_id.raw_value">
+                                                            <small>Subrole: <field name="subrole_id"/></small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                        </templates>
+                                    </kanban>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+     
+        <!-- Subrole Tree View -->
+        <record id="view_rbac_subrole_tree" model="ir.ui.view">
+            <field name="name">rbac.subrole.tree</field>
+            <field name="model">rbac.subrole</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="main_role_id"/>
+                    <field name="employee_count" string="Employees"/>
+                </tree>
+            </field>
+        </record>
+     
+        <!-- Subrole Form View -->
+        <record id="view_rbac_subrole_form" model="ir.ui.view">
+            <field name="name">rbac.subrole.form</field>
+            <field name="model">rbac.subrole</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="code"/>
+                                <field name="main_role_id"/>
+                            </group>
+                            <group>
+                                <field name="description"/>
+                                <field name="employee_count" string="Total Employees" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Permissions">
+                                <field name="permission_ids" mode="tree">
+                                    <tree>
+                                        <field name="application_section"/>
+                                        <field name="read_access"/>
+                                        <field name="write_access"/>
+                                        <field name="approve_access"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Employees">
+                                <field name="employee_ids" mode="kanban">
+                                    <kanban>
+                                        <field name="name"/>
+                                        <field name="job_id"/>
+                                        <templates>
+                                            <t t-name="kanban-box">
+                                                <div class="oe_kanban_card">
+                                                    <div class="oe_kanban_content">
+                                                        <strong><field name="name"/></strong>
+                                                        <div><field name="job_id"/></div>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                        </templates>
+                                    </kanban>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+     
+        <!-- Permission Views -->
+        <record id="view_rbac_permission_tree" model="ir.ui.view">
+            <field name="name">rbac.permission.tree</field>
+            <field name="model">rbac.permission</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="application_section"/>
+                    <field name="read_access"/>
+                    <field name="write_access"/>
+                    <field name="approve_access"/>
+                </tree>
+            </field>
+        </record>
+     
+        <record id="view_rbac_permission_form" model="ir.ui.view">
+            <field name="name">rbac.permission.form</field>
+            <field name="model">rbac.permission</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="subrole_id"/>
+                            <field name="application_section"/>
+                            <field name="read_access"/>
+                            <field name="write_access"/>
+                            <field name="approve_access"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+     
+        <!-- Action Menus -->
+        <record id="action_rbac_main_role" model="ir.actions.act_window">
+            <field name="name">Main Roles</field>
+            <field name="res_model">rbac.main.role</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_rbac_main_role_tree"/>
+        </record>
+     
+        <record id="action_rbac_subrole" model="ir.actions.act_window">
+            <field name="name">Subroles</field>
+            <field name="res_model">rbac.subrole</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_rbac_subrole_tree"/>
+        </record>
+     
+        <record id="action_rbac_permission" model="ir.actions.act_window">
+            <field name="name">Permissions</field>
+            <field name="res_model">rbac.permission</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_rbac_permission_tree"/>
+        </record>
+     
+        <!-- Menu Structure (Standalone to avoid HR loop) -->
+        <menuitem id="menu_rbac_root" name="RBAC Configuration" sequence="80" groups="hr.group_hr_manager"/>
+        <menuitem id="menu_rbac_main_roles" name="Main Roles" parent="menu_rbac_root" action="action_rbac_main_role" sequence="5" groups="hr.group_hr_manager"/>
+        <menuitem id="menu_rbac_subroles" name="Subroles" parent="menu_rbac_root" action="action_rbac_subrole" sequence="10" groups="hr.group_hr_manager"/>
+        <menuitem id="menu_rbac_permissions" name="Permissions" parent="menu_rbac_root" action="action_rbac_permission" sequence="20" groups="hr.group_hr_manager"/>
+    </data>
+</odoo>

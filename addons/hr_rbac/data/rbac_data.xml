@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Sample Main Roles -->
+        <record id="main_role_hr" model="rbac.main.role">
+            <field name="name">Human Resources</field>
+            <field name="code">HR</field>
+            <field name="description">Human Resources Department Roles</field>
+        </record>
+        
+        <record id="main_role_finance" model="rbac.main.role">
+            <field name="name">Finance</field>
+            <field name="code">FIN</field>
+            <field name="description">Finance and Accounting Department Roles</field>
+        </record>
+        
+        <record id="main_role_operations" model="rbac.main.role">
+            <field name="name">Operations</field>
+            <field name="code">OPS</field>
+            <field name="description">Operations and Logistics Department Roles</field>
+        </record>
+        
+        <!-- Sample Subroles under HR Main Role -->
+        <record id="subrole_recruiter" model="rbac.subrole">
+            <field name="name">Recruiter</field>
+            <field name="code">REC</field>
+            <field name="main_role_id" ref="main_role_hr"/>
+            <field name="description">Handles recruitment and hiring processes</field>
+        </record>
+        
+        <record id="subrole_payroll_clerk" model="rbac.subrole">
+            <field name="name">Payroll Clerk</field>
+            <field name="code">PCL</field>
+            <field name="main_role_id" ref="main_role_hr"/>
+            <field name="description">Manages payroll processing and salary calculations</field>
+        </record>
+        
+        <record id="subrole_hr_manager" model="rbac.subrole">
+            <field name="name">HR Manager</field>
+            <field name="code">HRM</field>
+            <field name="main_role_id" ref="main_role_hr"/>
+            <field name="description">Oversees all HR operations and staff management</field>
+        </record>
+        
+        <!-- Sample Permissions -->
+        <record id="perm_recruiter_recruitment" model="rbac.permission">
+            <field name="subrole_id" ref="subrole_recruiter"/>
+            <field name="application_section">recruitment</field>
+            <field name="read_access">True</field>
+            <field name="write_access">True</field>
+            <field name="approve_access">True</field>
+        </record>
+        
+        <record id="perm_payroll_salary" model="rbac.permission">
+            <field name="subrole_id" ref="subrole_payroll_clerk"/>
+            <field name="application_section">salary</field>
+            <field name="read_access">True</field>
+            <field name="write_access">True</field>
+            <field name="approve_access">False</field>
+        </record>
+        
+        <record id="perm_hr_manager_all" model="rbac.permission">
+            <field name="subrole_id" ref="subrole_hr_manager"/>
+            <field name="application_section">recruitment</field>
+            <field name="read_access">True</field>
+            <field name="write_access">True</field>
+            <field name="approve_access">True</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Extend HR Employee Form View for RBAC -->
+        <record id="view_employee_form_inherit_rbac" model="ir.ui.view">
+            <field name="name">hr.employee.form.inherit.rbac</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <!-- Add Main Role and Subrole after Department (in Work Information page) -->
+                <xpath expr="//field[@name='department_id']" position="after">
+                <h3>Main Role</h3>
+                    <field name="main_role_id" placeholder="Select Main Role" required="1" groups="hr.group_hr_manager"/>
+                <h3>Subrole</h3>
+                    <field name="subrole_id" placeholder="Select Subrole (filtered by Main Role)" domain="[('main_role_id', '=', parent.main_role_id)]" groups="hr.group_hr_manager"/>
+                </xpath>
+                <!-- Add Permissions tab in Notebook -->
+                <xpath expr="//notebook" position="inside">
+                    <page string="RBAC Permissions" groups="hr.group_hr_manager">
+                        <field name="permission_ids" mode="tree">
+                            <tree editable="bottom">
+                                <field name="application_section" widget="selection" options="{'no_create': True}"/>
+                                <field name="read_access"/>
+                                <field name="write_access"/>
+                                <field name="approve_access"/>
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

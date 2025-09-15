@@ -1,0 +1,36 @@
+/* RBAC Module Styles */
+.rbac-permission-tree .oe_bold {
+    font-weight: bold;
+}
+
+.rbac-permission-tree .oe_readonly {
+    background-color: #f8f9fa;
+}
+
+.rbac-permission-tree .oe_approve {
+    color: #28a745;
+    font-weight: bold;
+}
+
+/* Kanban view styles */
+.oe_kanban_card .rbac-role-info {
+    padding: 5px;
+    background-color: #e9ecef;
+    border-radius: 3px;
+    margin-bottom: 5px;
+}
+
+/* Form view enhancements */
+.rbac-section {
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.rbac-section h4 {
+    margin-top: 0;
+    color: #495057;
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 5px;
+}

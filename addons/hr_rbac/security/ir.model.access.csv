@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_rbac_main_role,access_rbac_main_role,model_rbac_main_role,base.group_user,1,1,1,1
+access_rbac_subrole,access_rbac_subrole,model_rbac_subrole,base.group_user,1,1,1,1
+access_rbac_permission,access_rbac_permission,model_rbac_permission,base.group_user,1,1,1,1
+access_rbac_main_role_admin,access_rbac_main_role_admin,model_rbac_main_role,base.group_system,1,1,1,1
+access_rbac_subrole_admin,access_rbac_subrole_admin,model_rbac_subrole,base.group_system,1,1,1,1
+access_rbac_permission_admin,access_rbac_permission_admin,model_rbac_permission,base.group_system,1,1,1,1
